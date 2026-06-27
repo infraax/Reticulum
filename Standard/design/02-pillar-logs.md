@@ -38,7 +38,7 @@ Every rung is **gateless**: nobody grants it; you *earn* it by contributing a re
 | **2 — Time-anchored** | trustworthy ordering + rough wall-clock, no central timeserver/GPS | run a cheap receiver | **common-view ambient beacon** |
 | **3 — Entropy-hardened** | unforgeable nonces / content-blinding without trusting local RNG | run a receiver / harvest | **ambient-RF entropy (sky-RNG)** |
 | **4 — Witnessed in the wild** | unrelated parties observed "root R existed at beat N", beyond the mesh | reach a broadcast medium (RF/ham/sat) | **ride free broadcast/orbital streams** |
-| **5 — Chain-anchored** | strongest, longest-horizon tamper-evidence | internet reach + tiny fee (via gateway) | OTS/BTC anchor (→ Pillar 3) |
+| **5 — Constellation-anchored** | strongest, longest-horizon tamper-evidence | internet reach / participation (via gateway) | **anchor constellation — currency-free** (→ Pillar 3 / session 03) |
 
 You can sit at Rung 0 forever and never be excluded. You climb only if you want more assurance, and
 the price is contribution, not approval.
@@ -112,10 +112,16 @@ the price is contribution, not approval.
   (ham).* This is literally the "passport" rung — you trade the effort/credential of legal broadcast
   for global witnessing. To-be-specified per jurisdiction.
 
-### Rung 5 — Chain-anchored (trade: internet + fee, via gateway) → Pillar 3
-- Periodic OTS/BTC anchor of a (possibly aggregated) root by an internet gateway on behalf of the
-  mesh; self-contained `.ots`-style proof flows back over Reticulum (rngit pattern). Strongest,
+### Rung 5 — Constellation-anchored (trade: internet/participation, via gateway) → Pillar 3 / session 03
+- **DECISION (this project): NO blockchain, NO currency, NO fees, NO token/"value".** Bitcoin/OTS is
+  removed. Cryptography is the technology, not the money. The external-witness substrate is an
+  **anchor constellation** — a small, internet-connected set of high-rung nodes that jointly seal
+  roots using threshold cryptography + independently-verifiable physical observation + reputation,
+  with **no economic layer**. Designed in **session 03**.
+- Self-contained proof of the seal flows back over Reticulum (rngit pattern). Strongest,
   longest-horizon, but never a dependency — drop it and Rungs 1–4 still hold.
+- **FLAG (to be addressed): the exact anchor substrate** (see session 03 — Proof of Shared
+  Observation vs. pure threshold beacon vs. hybrid).
 
 ---
 
@@ -163,5 +169,6 @@ the price is contribution, not approval.
 > beacon**; nonces/blinding from **ambient-RF entropy**. Equivocation is a permissionless fraud proof
 > (two inconsistent signed heads). Higher assurance is **earned by trade, not granted**: witness to
 > be witnessed (R1), run a receiver for trustworthy time/entropy (R2–R3), reach a broadcast/orbital
-> medium for in-the-wild witnessing (R4), or reach a chain via gateway for the strongest anchor (R5).
+> medium for in-the-wild witnessing (R4), or reach the **anchor constellation** via a gateway for the
+> strongest anchor (R5, currency-free — session 03).
 > The ground — a free local log on any node, even LoRa — requires nothing and excludes no one.
